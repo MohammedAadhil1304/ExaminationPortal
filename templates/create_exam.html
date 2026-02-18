@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Create Exam</h1>
+    {% if confirm %}
+        <p>Confirm creation of exam:</p>
+        <p>Name: {{ name }}</p>
+        <p>Attempts Allowed: {{ attempts_allowed }}</p>
+        <p>Number of Questions: {{ num_questions }}</p>
+        <form method="POST" id="confirm-form">
+            <input type="hidden" name="name" value="{{ name }}">
+            <input type="hidden" name="attempts_allowed" value="{{ attempts_allowed }}">
+            <input type="hidden" name="num_questions" value="{{ num_questions }}">
+            <input type="hidden" name="confirm" value="true">
+            <button type="submit">Confirm</button>
+            <a href="{{ url_for('create_exam') }}">Cancel</a>
+        </form>
+    {% else %}
+        <form method="POST" id="create-exam-form">
+            <label>Exam Name: <input type="text" name="name" required></label><br>
+            <label>Attempts Allowed: <input type="number" name="attempts_allowed" min="1" value="1" required></label><br>
+            <label>Number of Questions: <input type="number" name="num_questions" min="1" required></label><br>
+            <button type="submit">Create</button>
+        </form>
+    {% endif %}
+{% endblock %}

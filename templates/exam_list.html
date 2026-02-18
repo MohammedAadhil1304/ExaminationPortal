@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Available Exams</h1>
+    <ul>
+        {% for exam in exams %}
+            <li><a href="{{ url_for('take_exam', exam_id=exam.id) }}">{{ exam.name }}</a> (Attempts Remaining: {{ exam.remaining_attempts }})</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

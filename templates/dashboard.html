@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Dashboard</h1>
+    {% if role == 'admin' %}
+        <h2>Created Exams</h2>
+        <p><a href="{{ url_for('create_exam') }}">Create New Exam</a></p>
+        {% if exams %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Exam Name</th>
+                        <th>Attempts Allowed</th>
+                        <th>Number of Questions</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for exam in exams %}
+                        <tr>
+                            <td>{{ exam.name }}</td>
+                            <td>{{ exam.attempts_allowed }}</td>
+                            <td>{{ exam.num_questions }}</td>
+                            <td>{{ exam.status }}</td>
+                            <td><a href="{{ url_for('add_question', exam_id=exam.id) }}">Add Questions</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No exams created yet.</p>
+        {% endif %}
+        <h2>All User Exam Results</h2>
+        {% if results %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>User Name</th>
+                        <th>User Email</th>
+                        <th>Exam Name</th>
+                        <th>Score</th>
+                        <th>View</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                        <tr>
+                            <td>{{ result.user_name }}</td>
+                            <td>{{ result.user_email }}</td>
+                            <td>{{ result.exam_name }}</td>
+                            <td>{{ result.score }}</td>
+                            <td><a href="{{ url_for('result', result_id=result.id) }}">View</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No results yet.</p>
+        {% endif %}
+    {% else %}
+        <h2>Available Exams</h2>
+        <p><a href="{{ url_for('exam_list') }}">Take an Exam</a></p>
+        <ul>
+            {% for exam in exams %}
+                <li>{{ exam.name }} (Attempts Remaining: {{ exam.remaining_attempts }})</li>
+            {% endfor %}
+        </ul>
+        <h2>Your Results</h2>
+        {% if user_results %}
+            <ul>
+                {% for result in user_results %}
+                    <li>{{ result.exam_name }}: Score {{ result.score }} - <a href="{{ url_for('result', result_id=result.id) }}">View</a></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No results yet.</p>
+        {% endif %}
+    {% endif %}
+{% endblock %}

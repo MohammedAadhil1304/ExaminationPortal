@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>{{ exam.name }}</h1>
+    <form method="POST" id="exam-form">
+        {% for question in questions %}
+            <div class="question">
+                <div class="progress">
+                    <p>Question {{ loop.index }} of {{ questions|length }}</p>
+                    <progress value="{{ loop.index }}" max="{{ questions|length }}"></progress>
+                </div>
+                <p>{{ question.text }}</p>
+                <label><input type="radio" name="question_{{ question.id }}" value="{{ question.option_a }}">{{ question.option_a }}</label><br>
+                <label><input type="radio" name="question_{{ question.id }}" value="{{ question.option_b }}">{{ question.option_b }}</label><br>
+                <label><input type="radio" name="question_{{ question.id }}" value="{{ question.option_c }}">{{ question.option_c }}</label><br>
+                <label><input type="radio" name="question_{{ question.id }}" value="{{ question.option_d }}">{{ question.option_d }}</label><br>
+            </div>
+        {% endfor %}
+        <button type="submit">Submit Exam</button>
+    </form>
+{% endblock %}

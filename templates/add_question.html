@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Add Question to Exam {{ exam_id }}</h1>
+    <p>Questions Added: {{ questions_added }} / {{ exam.num_questions }}</p>
+    {% if questions_added < exam.num_questions %}
+        <form method="POST">
+            <label>Question: <input type="text" name="text" required></label><br>
+            <label>Option A: <input type="text" name="option_a" required></label><br>
+            <label>Option B: <input type="text" name="option_b" required></label><br>
+            <label>Option C: <input type="text" name="option_c" required></label><br>
+            <label>Option D: <input type="text" name="option_d" required></label><br>
+            <label>Correct Answer: <input type="text" name="correct_answer" required></label><br>
+            <button type="submit">Add Question</button>
+        </form>
+    {% else %}
+        <form method="POST" action="{{ url_for('confirm_exam', exam_id=exam_id) }}">
+            <button type="submit">Confirm Exam</button>
+        </form>
+    {% endif %}
+{% endblock %}

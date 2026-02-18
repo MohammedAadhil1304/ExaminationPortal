@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Result for {{ exam.name }}</h1>
+    <p>Your Score: {{ result.score }}</p>
+    <a href="{{ url_for('static', filename=pdf_file.split('/')[-1]) }}" download>Download PDF</a>
+{% endblock %}

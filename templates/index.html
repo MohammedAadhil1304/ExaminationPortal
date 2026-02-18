@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+    <header class="hero">
+        <h1>Welcome to the Online Examination System</h1>
+        <p>Empower your learning and assessment with a seamless, secure, and modern platform.</p>
+        {% if 'user_id' not in session %}
+            <div class="hero-buttons">
+                <a href="{{ url_for('login') }}" class="btn btn-primary">Log In</a>
+                <a href="{{ url_for('register') }}" class="btn btn-secondary">Register Now</a>
+            </div>
+        {% endif %}
+    </header>
+
+    <section class="features">
+        <h2>Why Choose Us?</h2>
+        <div class="feature-cards">
+            <div class="card">
+                <h3>For Admins</h3>
+                <p>Create exams, manage questions, and track user performance with ease.</p>
+            </div>
+            <div class="card">
+                <h3>For Students</h3>
+                <p>Take exams, view results, and download scores in a user-friendly interface.</p>
+            </div>
+            <div class="card">
+                <h3>Secure & Reliable</h3>
+                <p>Built with robust technology to ensure a smooth and safe experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <h2>About the System</h2>
+        <p>This platform is designed to streamline online examinations, offering a comprehensive solution for both administrators and students. Powered by Flask and SQLite, it ensures efficiency, scalability, and ease of use.</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Online Examination System. All rights reserved.</p>
+    </footer>
+{% endblock %}
